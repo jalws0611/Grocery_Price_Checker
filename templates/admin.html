@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard</title>
+    <link rel="icon" type="image/webp" href="{{ url_for('static', filename='ampc_koop_merkado_logo.webp') }}" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="{{ url_for('static', filename='ampc_koop_merkado_logo.webp') }}" alt="AMPC Koop Merkado logo" />
+        <h1>Koop Merkado Price Checker — Admin</h1>
+      </div>
+      <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </header>
+
+    <main class="container">
+      <h2>Product Management</h2>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+      <div class="message {{ category }}">{{ message }}</div>
+      {% endfor %} {% endwith %}
+
+      <section class="panel">
+        <h3>Current Product List</h3>
+        <p>Products in database: <strong>{{ product_count }}</strong></p>
+        <a class="button" href="{{ url_for('index') }}">Open User Side</a>
+      </section>
+
+      <section class="panel">
+        <h3>Upload Updated Excel File</h3>
+        <p>Required columns: Barcode, Item, Retail Price, Wholesale Price.</p>
+
+        <form
+          method="POST"
+          action="{{ url_for('upload_excel') }}"
+          enctype="multipart/form-data"
+          onsubmit="
+            return confirm(
+              'Papaltan ang buong current product list. Sigurado ka bang mag-upload?',
+            );
+          "
+        >
+          <label>Select Excel File (.xlsx or .xlsm)</label>
+          <input type="file" name="excel_file" accept=".xlsx,.xlsm" required />
+
+          <button type="submit" class="full">
+            Upload and Replace Product List
+          </button>
+        </form>
+        <p class="warning">
+          Warning: Ang products na wala sa bagong Excel file ay aalisin sa
+          current list. I-check muna ang file bago mag-upload.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,465 @@
+
+/* =========================================
+   GROCERY PRICE CHECKER SYSTEM
+   Blue Theme - Readable Price Display
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f7ff;
+    color: #172b4d;
+    line-height: 1.5;
+}
+
+/* =========================================
+   HEADER / TOP BAR
+   ========================================= */
+
+.topbar {
+    width: 100%;
+    background: linear-gradient(115deg, #123b91, #2162c5);
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(0, 35, 100, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.brand-logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    flex: 0 0 auto;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.topbar > a {
+    color: #ffffff;
+    white-space: nowrap;
+    font-size: 16px;
+}
+
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
+.container {
+    width: 96%;
+    max-width: 1500px;
+    margin: 28px auto;
+}
+
+.narrow {
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+/* =========================================
+   PANELS / CARDS
+   ========================================= */
+
+.panel {
+    background: #ffffff;
+    padding: 28px;
+    margin-bottom: 24px;
+    border: 1px solid #d8e4f5;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(23, 70, 162, 0.07);
+}
+
+.panel h1,
+.panel h2,
+.panel h3 {
+    margin-top: 0;
+    color: #1746a2;
+}
+
+.panel h1 {
+    font-size: 30px;
+}
+
+.panel h2 {
+    font-size: 25px;
+}
+
+/* =========================================
+   LABELS AND INPUT FIELDS
+   ========================================= */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #20365f;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    margin-bottom: 16px;
+    border: 2px solid #cbd9f0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #172b4d;
+    font-family: inherit;
+    font-size: 18px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2864c7;
+    box-shadow: 0 0 0 3px rgba(40, 100, 199, 0.14);
+}
+
+/* =========================================
+   SEARCH FORM
+   ========================================= */
+
+.search-form {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+    font-size: 21px;
+    min-height: 60px;
+}
+
+.search-form button {
+    flex-shrink: 0;
+    min-height: 60px;
+    padding: 14px 28px;
+    font-size: 20px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #1746a2;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover,
+.button:hover {
+    background: #10377f;
+}
+
+button:focus-visible,
+.button:focus-visible {
+    outline: 3px solid #91b9ff;
+    outline-offset: 3px;
+}
+
+.secondary {
+    background: #eaf1ff;
+    color: #1746a2;
+    border: 1px solid #cbdaf4;
+}
+
+.secondary:hover {
+    background: #dce8ff;
+}
+
+.full {
+    width: 100%;
+}
+
+/* =========================================
+   TABLE WRAPPER
+   ========================================= */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+    background: #ffffff;
+    border: 1px solid #d8e4f5;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(20, 70, 40, 0.05);
+}
+
+/* =========================================
+   TABLE DESIGN
+   ========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th {
+    padding: 22px 24px;
+    background: #1746a2;
+    color: #ffffff;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+td {
+    padding: 24px;
+    border-bottom: 1px solid #e3ebf8;
+    color: #172b4d;
+    text-align: left;
+    font-size: 22px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f5f8ff;
+}
+
+/* =========================================
+   LARGE PRICE DISPLAY
+   ========================================= */
+
+table td:nth-child(2),
+table td:nth-child(3) {
+    color: #1746a2;
+    font-size: 32px;
+    font-weight: 800;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Item name */
+table td:first-child {
+    font-size: 23px;
+    font-weight: 600;
+    min-width: 250px;
+}
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+
+.empty {
+    padding: 30px 20px;
+    text-align: center;
+    color: #65748f;
+    font-size: 19px;
+}
+
+.note {
+    margin-top: 12px;
+    color: #65748f;
+    font-size: 15px;
+}
+
+.warning {
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border: 1px solid #f0d58a;
+    border-radius: 9px;
+    background: #fff8df;
+    color: #725313;
+    font-size: 16px;
+}
+
+.message {
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.success {
+    background: #e8f1ff;
+    border: 1px solid #bfd3f5;
+    color: #1746a2;
+}
+
+.error {
+    background: #fff0ef;
+    border: 1px solid #f0c3bf;
+    color: #a52820;
+}
+
+/* =========================================
+   LINKS
+   ========================================= */
+
+a {
+    color: #1746a2;
+}
+
+a:hover {
+    color: #10377f;
+}
+
+/* =========================================
+   MOBILE / SMALL SCREEN
+   ========================================= */
+
+@media (max-width: 768px) {
+    .topbar {
+        padding: 12px 16px;
+        font-size: 18px;
+    }
+
+    .brand-logo {
+        width: 58px;
+        height: 58px;
+    }
+
+    .brand h1 {
+        font-size: 18px;
+    }
+
+    .topbar > a {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 96%;
+        margin: 18px auto;
+    }
+
+    .narrow {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .panel {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .panel h1 {
+        font-size: 25px;
+    }
+
+    .panel h2 {
+        font-size: 22px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form button {
+        width: 100%;
+        min-height: 56px;
+        font-size: 18px;
+    }
+
+    .table-wrap {
+        border-radius: 12px;
+    }
+
+    th {
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 18px 16px;
+        font-size: 19px;
+    }
+
+    table td:first-child {
+        font-size: 19px;
+        min-width: 190px;
+    }
+
+    table td:nth-child(2),
+    table td:nth-child(3) {
+        font-size: 25px;
+    }
+
+    button,
+    .button {
+        min-height: 46px;
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   VERY SMALL SCREEN
+   ========================================= */
+
+@media (max-width: 420px) {
+    th {
+        padding: 13px 12px;
+        font-size: 13px;
+    }
+
+    td {
+        padding: 16px 12px;
+    }
+
+    table td:first-child {
+        min-width: 160px;
+        font-size: 17px;
+    }
+
+    table td:nth-child(2),
+    table td:nth-child(3) {
+        font-size: 22px;
+    }
+}

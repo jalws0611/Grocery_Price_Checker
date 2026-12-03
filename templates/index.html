@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Koop Merkado Price Checker</title>
+
+    <link rel="icon" type="image/webp" href="{{ url_for('static', filename='ampc_koop_merkado_logo.webp') }}" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="{{ url_for('static', filename='ampc_koop_merkado_logo.webp') }}" alt="AMPC Koop Merkado logo" />
+        <h1>Koop Merkado Price Checker</h1>
+      </div>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
+    </header>
+
+    <main class="container">
+      <h2>Check Product Price</h2>
+      <p>Search by item name or scan the product barcode.</p>
+
+      <form
+        id="search-form"
+        method="GET"
+        action="{{ url_for('index') }}"
+        class="search-form"
+      >
+        <input
+          id="search-input"
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="Enter item name or scan barcode..."
+          autocomplete="off"
+          autofocus
+        />
+
+        <button type="submit">Search</button>
+
+        <a class="button secondary" href="{{ url_for('index') }}">Clear</a>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Retail Price</th>
+              <th>Wholesale Price</th>
+            </tr>
+          </thead>
+
+          <tbody id="product-results">
+            {% for product in products %}
+            <tr>
+              <td>{{ product.item }}</td>
+              <td>₱{{ "%.2f"|format(product.retail_price) }}</td>
+              <td>₱{{ "%.2f"|format(product.wholesale_price) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3" class="empty">
+                No products found. Ask the admin to upload the product list.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note" id="scan-status">
+        Scan a barcode or enter a product name.
+      </p>
+    </main>
+
+    <script>
+      (() => {
+        const form = document.getElementById("search-form");
+        const input = document.getElementById("search-input");
+        const status = document.getElementById("scan-status");
+
+        // Prevent repeated submissions of the same scan.
+        let submitTimer = null;
+
+        // Many barcode scanners type the barcode and press Enter.
+        // Keep the current result visible while the search runs.
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            clearTimeout(submitTimer);
+            form.requestSubmit();
+          }
+        });
+
+        // When the search page loads with a query, clear the search
+        // box but preserve the server-rendered result in the table.
+        const params = new URLSearchParams(window.location.search);
+        const searchedQuery = params.get("q");
+
+        if (searchedQuery && searchedQuery.trim() !== "") {
+          input.value = "";
+          input.focus();
+          status.textContent =
+            "Last result shown below. Ready to scan the next item.";
+        } else {
+          input.focus();
+        }
+
+        // If the scanner types a barcode and sends Enter,
+        // the form submits to Flask and displays the matching product.
+        form.addEventListener("submit", function () {
+          clearTimeout(submitTimer);
+          status.textContent = "Searching for product...";
+        });
+
+        // Keep the cursor ready for the next barcode scan.
+        window.addEventListener("pageshow", function () {
+          input.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>

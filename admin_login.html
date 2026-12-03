@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login</title>
+    <link rel="icon" type="image/webp" href="{{ url_for('static', filename='ampc_koop_merkado_logo.webp') }}" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="{{ url_for('static', filename='ampc_koop_merkado_logo.webp') }}" alt="AMPC Koop Merkado logo" />
+        <h1>Koop Merkado Price Checker</h1>
+      </div>
+      <a href="{{ url_for('index') }}">User Side</a>
+    </header>
+
+    <main class="container narrow">
+      <h2>Admin Login</h2>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% for
+      category, message in messages %}
+      <div class="message {{ category }}">{{ message }}</div>
+      {% endfor %} {% endwith %}
+
+      <form method="POST" class="panel">
+        <label>Username</label>
+        <input type="text" name="username" required autocomplete="username" />
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          required
+          autocomplete="current-password"
+        />
+
+        <button type="submit" class="full">Login</button>
+      </form>
+    </main>
+  </body>
+</html>
